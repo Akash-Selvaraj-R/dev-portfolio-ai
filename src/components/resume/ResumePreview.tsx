@@ -9,7 +9,7 @@ export function ResumePreview() {
     const handlePrint = useReactToPrint({
         content: () => previewRef.current,
         documentTitle: "My_Resume",
-    });
+    } as any);
 
     return (
         <div className="sticky top-24 space-y-6 flex flex-col h-[calc(100vh-8rem)]">
@@ -17,13 +17,13 @@ export function ResumePreview() {
                 <h2 className="text-xl font-bold">Live Preview</h2>
                 <button
                     onClick={() => handlePrint()}
-                    className="px-5 py-2 bg-primary text-primary-foreground font-bold rounded-full text-sm hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/20"
+                    className="px-5 py-2 bg-primary text-primary-foreground font-bold rounded-full text-sm hover:opacity-90 active:scale-95 transition-all shadow-[0_0_20px_rgba(59,130,246,0.4)]"
                 >
                     Download PDF
                 </button>
             </div>
 
-            <div className="flex-1 border border-border rounded-2xl bg-card shadow-inner overflow-hidden flex items-center justify-center p-8">
+            <div className="flex-1 border border-border/20 rounded-3xl glass shadow-inner overflow-hidden flex items-center justify-center p-8 relative z-10">
                 {/* The element to be printed */}
                 <div
                     ref={previewRef}

@@ -132,14 +132,15 @@ export default function SelectReposPage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div>
                     <h1 className="text-4xl font-extrabold tracking-tight mb-3">
-                        Select <span className="text-primary">Repositories</span>
+                        Select <span className="text-primary drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]">Repositories</span>
                     </h1>
                     <p className="text-secondary text-lg max-w-2xl">
                         Choose the projects you want to spotlight. We'll use AI to generate stunning
                         descriptions and organize them into your new portfolio.
                     </p>
                 </div>
-                <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+                <div className="glass border border-border/20 rounded-3xl p-4 flex items-center gap-6 shadow-xl relative z-10 overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none" />
                     <div className="text-right">
                         <p className="text-xs font-semibold uppercase tracking-wider text-secondary mb-1">Selected</p>
                         <p className="text-2xl font-bold">{selectedIds.length}</p>
@@ -148,7 +149,7 @@ export default function SelectReposPage() {
                     <button
                         onClick={saveSelection}
                         disabled={selectedIds.length === 0 || saving}
-                        className="flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-all hover:opacity-90 disabled:opacity-50 active:scale-95 shadow-lg shadow-primary/20"
+                        className="flex items-center gap-2 rounded-2xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-all hover:opacity-90 disabled:opacity-50 active:scale-95 shadow-[0_0_30px_rgba(59,130,246,0.4)] relative z-10"
                     >
                         {saving ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowRight className="h-5 w-5" />}
                         Build Portfolio
@@ -164,23 +165,23 @@ export default function SelectReposPage() {
             )}
 
             {/* Filters */}
-            <div className="flex flex-col md:flex-row gap-4 mb-8">
-                <div className="relative flex-1">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-secondary" />
+            <div className="flex flex-col md:flex-row gap-4 mb-8 relative z-10">
+                <div className="relative flex-1 group">
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-secondary group-focus-within:text-primary transition-colors" />
                     <input
                         type="text"
                         placeholder="Search repositories..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full bg-card border border-border rounded-xl pl-12 pr-4 py-3 text-foreground focus:ring-2 focus:ring-primary/50 outline-none transition-all"
+                        className="w-full glass border border-border/20 rounded-2xl pl-12 pr-4 py-3 text-foreground focus:ring-2 focus:ring-primary/30 outline-none transition-all"
                     />
                 </div>
-                <div className="relative min-w-[200px]">
-                    <Filter className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-secondary pointer-events-none" />
+                <div className="relative min-w-[200px] group">
+                    <Filter className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-secondary pointer-events-none group-focus-within:text-primary transition-colors" />
                     <select
                         value={selectedLanguage}
                         onChange={(e) => setSelectedLanguage(e.target.value)}
-                        className="w-full bg-card border border-border rounded-xl pl-12 pr-4 py-3 text-foreground appearance-none focus:ring-2 focus:ring-primary/50 outline-none transition-all cursor-pointer"
+                        className="w-full glass border border-border/20 rounded-2xl pl-12 pr-4 py-3 text-foreground appearance-none focus:ring-2 focus:ring-primary/30 outline-none transition-all cursor-pointer"
                     >
                         {languages.map((lang) => (
                             <option key={lang} value={lang}>{lang}</option>
@@ -205,11 +206,12 @@ export default function SelectReposPage() {
                             <div
                                 key={repo.id}
                                 onClick={() => toggleRepo(repo.id.toString())}
-                                className={`group relative flex flex-col p-6 rounded-2xl border transition-all cursor-pointer hover:shadow-xl ${isSelected
-                                        ? "border-primary bg-primary/5 shadow-primary/5 ring-1 ring-primary"
-                                        : "border-border bg-card hover:border-primary/50"
+                                className={`group relative flex flex-col p-6 rounded-3xl border transition-all duration-300 cursor-pointer overflow-hidden ${isSelected
+                                        ? "border-primary/50 bg-primary/10 glass shadow-[0_0_40px_rgba(59,130,246,0.15)] ring-1 ring-primary/30"
+                                        : "border-border/20 glass hover:border-primary/30 hover:shadow-2xl hover:-translate-y-1"
                                     }`}
                             >
+                                <div className={`absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent transition-opacity duration-300 ${isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`} />
                                 <div className="flex items-start justify-between mb-4">
                                     <div className="flex items-center gap-3">
                                         <div className={`p-2 rounded-lg transition-colors ${isSelected ? "bg-primary text-primary-foreground" : "bg-card text-secondary border border-border group-hover:bg-primary/10 group-hover:text-primary"}`}>

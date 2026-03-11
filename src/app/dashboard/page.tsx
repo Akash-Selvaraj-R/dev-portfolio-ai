@@ -33,17 +33,17 @@ export default async function DashboardPage() {
 
     return (
         <main className="min-h-screen bg-background pb-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                <header className="mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-border pb-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
+                <header className="mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-border/20 pb-8">
                     <div>
                         <h1 className="text-4xl font-extrabold tracking-tight text-foreground">
-                            Portfolio <span className="text-primary">Dashboard</span>
+                            Portfolio <span className="text-primary tracking-normal drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]">Dashboard</span>
                         </h1>
                         <p className="mt-2 text-lg text-secondary">
                             Customize and preview your AI-generated portfolio.
                         </p>
                     </div>
-                    <div className="flex items-center gap-4 bg-card border border-border p-3 rounded-2xl shadow-sm">
+                    <div className="flex items-center gap-4 glass border border-border/20 p-3 rounded-3xl shadow-sm">
                         <img
                             src={session.user.image || ""}
                             alt={session.user.name || ""}
@@ -62,19 +62,19 @@ export default async function DashboardPage() {
                 </header>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-                    <div className="p-6 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/50 transition-colors flex flex-col items-center justify-center">
+                    <div className="p-6 glass border border-border/20 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center hover:-translate-y-1">
                         <p className="text-secondary text-sm font-semibold tracking-wide uppercase">Tracked Repos</p>
                         <p className="text-4xl font-black text-foreground mt-2">{user.selectedRepos.length}</p>
                     </div>
-                    <div className="p-6 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/50 transition-colors flex flex-col items-center justify-center">
+                    <div className="p-6 glass border border-border/20 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center hover:-translate-y-1">
                         <p className="text-secondary text-sm font-semibold tracking-wide uppercase">Resumes</p>
                         <p className="text-4xl font-black text-foreground mt-2">0</p>
                     </div>
-                    <div className="p-6 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/50 transition-colors flex flex-col items-center justify-center">
+                    <div className="p-6 glass border border-border/20 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center hover:-translate-y-1">
                         <p className="text-secondary text-sm font-semibold tracking-wide uppercase">Profile Views</p>
-                        <p className="text-4xl font-black text-primary mt-2">1.2k</p>
+                        <p className="text-4xl font-black text-primary drop-shadow-[0_0_10px_rgba(59,130,246,0.3)] mt-2">1.2k</p>
                     </div>
-                    <div className="p-0 border border-primary bg-primary/5 rounded-2xl shadow-sm hover:bg-primary/10 transition-colors flex flex-col items-center justify-center overflow-hidden">
+                    <div className="p-0 border border-primary/30 bg-primary/10 glass rounded-3xl shadow-[0_0_20px_rgba(59,130,246,0.15)] hover:bg-primary/20 hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center overflow-hidden hover:-translate-y-1">
                         <Link
                             href="/resume-builder"
                             className="w-full h-full p-6 flex flex-col items-center justify-center gap-2 group text-primary"

@@ -28,14 +28,20 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <NextAuthProvider>
-            <div className="relative flex min-h-screen flex-col">
-              <Header />
-              <main className="flex-1">{children}</main>
-              <footer className="border-t border-border py-8 glass">
-                <div className="container mx-auto px-4 text-center text-sm text-secondary">
-                  <p>© {new Date().getFullYear()} DevPortfolio AI. All rights reserved.</p>
-                </div>
-              </footer>
+            <div className="relative flex min-h-screen flex-col overflow-hidden">
+              {/* Abstract Glassmorphism Background Blobs */}
+              <div className="fixed top-[-10%] left-[-10%] w-[40%] h-[50%] rounded-full bg-primary/20 blur-[120px] pointer-events-none z-0 mix-blend-screen animate-pulse duration-10000" />
+              <div className="fixed bottom-[-10%] right-[-10%] w-[50%] h-[40%] rounded-full bg-accent/20 blur-[120px] pointer-events-none z-0 mix-blend-screen" />
+              
+              <div className="relative z-10 flex min-h-screen flex-col w-full">
+                <Header />
+                <main className="flex-1">{children}</main>
+                <footer className="border-t border-border/10 py-8 glass">
+                  <div className="container mx-auto px-4 text-center text-sm text-muted-foreground font-medium">
+                    <p>© {new Date().getFullYear()} DevPortfolio AI. All rights reserved.</p>
+                  </div>
+                </footer>
+              </div>
             </div>
           </NextAuthProvider>
         </ThemeProvider>
